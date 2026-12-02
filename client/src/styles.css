@@ -74,6 +74,12 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:#ff9f8f}
  .reveal,.hero-in{opacity:1;transform:none}.photo:hover{transform:none}
 }
 .story p+p{margin-top:1rem}
+.rev-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3rem)/3);gap:1.5rem;margin-top:2rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rev-track::-webkit-scrollbar{display:none}
+.rev{scroll-snap-align:start;margin:0;padding:1.6rem;background:var(--sand);border-top:4px solid var(--oak);display:flex;flex-direction:column;gap:1rem}
+.rev blockquote{margin:0;flex:1}.rev figcaption{color:var(--char2);font-size:.95rem}
+.rev-nav{display:flex;gap:.75rem;margin-top:1.25rem}
+@media(max-width:860px){.rev-track{grid-auto-columns:100%}}
 .faq{max-width:52rem;margin-top:2rem;border-top:1px solid #d9cfc3}
 .faq details{border-bottom:1px solid #d9cfc3}
 .faq summary{cursor:pointer;padding:1.1rem 2rem 1.1rem 0;font-weight:600;list-style:none;position:relative}
@@ -95,3 +101,9 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:#ff9f8f}
 .more-links a:hover{border-color:var(--walnut);color:var(--walnut)}
 /* Show the hero photo immediately: it is usually the largest element, so fading it in delays LCP. */
 .hero .photo.hero-in{opacity:1;transform:none;animation:none}
+/* Card grids: the container stays put and its cards rise in one after another. Only 'backwards' fill, so hover effects still work afterwards. */
+.reveal.stagger{opacity:1;transform:none}
+.reveal.stagger:not(.in)>*{opacity:0}
+.reveal.stagger.in>*{animation:up .7s var(--ease) backwards}
+.stagger>:nth-child(2){animation-delay:.1s}.stagger>:nth-child(3){animation-delay:.2s}.stagger>:nth-child(4){animation-delay:.3s}.stagger>:nth-child(5){animation-delay:.4s}.stagger>:nth-child(6){animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}

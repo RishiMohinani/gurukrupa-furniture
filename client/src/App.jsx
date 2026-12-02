@@ -45,6 +45,49 @@ export const FAQ = [
   ['How do I get a quote?', 'Call or WhatsApp us on +91 97245 16312, or send an enquiry through the form on this page. We are open Monday to Saturday, 9:00 AM to 6:00 PM.'],
 ]
 
+// [name, area of Vadodara, review]. Paste real reviews only (e.g. from Google or WhatsApp, with the customer's OK).
+// Made-up reviews are illegal in India (CCPA fake-review rules) and Google penalises them.
+const REVIEWS = Array.from({ length: 12 }, () => ['[CUSTOMER NAME]', '[AREA]', '[PASTE A REAL CUSTOMER REVIEW]'])
+
+function Reviews() {
+  const wrap = useRef(null) // Reveal keeps its own ref, so find the track through the wrapper
+  const [hold, setHold] = useState(false) // hovered or focused
+  const [stopped, setStopped] = useState(false) // pause button
+  // One step moves a full "page" (3 cards on desktop, 1 on mobile), wrapping at either end; scroll-snap lines the cards up.
+  const go = (dir) => {
+    const t = wrap.current.querySelector('.rev-track')
+    const atEnd = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4
+    const atStart = t.scrollLeft <= 4
+    t.scrollTo({ left: dir > 0 && atEnd ? 0 : dir < 0 && atStart ? t.scrollWidth : t.scrollLeft + dir * t.clientWidth, behavior: 'smooth' })
+  }
+  useEffect(() => {
+    if (hold || stopped || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(() => go(1), 5000)
+    return () => clearInterval(id)
+  }, [hold, stopped])
+  return (
+    <section id="reviews" className="sec" aria-labelledby="reviews-h">
+      <div className="wrap" ref={wrap} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
+        <Reveal as="h2" id="reviews-h">What our customers in {B.city} say</Reveal>
+        <Reveal as="p" className="lead">Reviews from families and businesses across {B.city} who chose {B.name} for custom furniture, home furnishing, wardrobes, kitchens and mandir work.</Reveal>
+        <Reveal className="rev-track stagger" tabIndex="0" role="region" aria-label="Customer reviews">
+          {REVIEWS.map(([name, area, text], i) => (
+            <figure key={i} className="rev">
+              <blockquote><p>{text}</p></blockquote>
+              <figcaption><strong>{name}</strong>, {area}, {B.city}</figcaption>
+            </figure>
+          ))}
+        </Reveal>
+        <div className="rev-nav">
+          <button type="button" className="btn ghost dark" onClick={() => go(-1)} aria-label="Previous reviews">←</button>
+          <button type="button" className="btn ghost dark" onClick={() => go(1)} aria-label="Next reviews">→</button>
+          <button type="button" className="btn ghost dark" onClick={() => setStopped(!stopped)} aria-pressed={stopped}>{stopped ? 'Play' : 'Pause'}</button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export function Reveal({ as: Tag = 'div', className = '', children, ...rest }) {
   const ref = useRef(null)
   const [on, setOn] = useState(false)
@@ -229,14 +272,14 @@ export default function App() {
         <section id="services" className="sec">
           <div className="wrap">
             <Reveal as="h2">Who we make furniture for</Reveal>
-            <div className="services">
+            <Reveal className="services stagger">
               {SERVICES.map(([t, d, ty, cta], i) => (
-                <Reveal as="article" key={t} className={`svc s${i}`}>
+                <article key={t} className={`svc s${i}`}>
                   <h3>{t}</h3><p>{d}</p>
                   <a className="btn ghost dark" href="#contact" onClick={() => setType(ty)}>{cta}</a>
-                </Reveal>
+                </article>
               ))}
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -244,9 +287,11 @@ export default function App() {
           <div className="wrap">
             <Reveal as="h2">Furniture we make</Reveal>
             <Reveal as="p" className="lead">From home and office furniture to complete interior furnishing, we create pieces in a range of sizes and designs. Explore our furniture categories, or talk to us about interior design, industrial furnishing and bulk orders. Share your requirements and we’ll discuss a design and solution for your space.</Reveal>
-            <Reveal className="cats">{CATEGORIES.map(([c, slug]) => <a key={c} className="cat-link" href={`/${slug}`}><Photo label={c} /></a>)}</Reveal>
+            <Reveal className="cats stagger">{CATEGORIES.map(([c, slug]) => <a key={c} className="cat-link" href={`/${slug}`}><Photo label={c} /></a>)}</Reveal>
           </div>
         </section>
+
+        <Reviews />
 
         <section id="custom" className="sec">
           <Reveal className="wrap two">
@@ -266,7 +311,7 @@ export default function App() {
           <div className="wrap">
             <Reveal as="h2">Made in our factory</Reveal>
             <Reveal as="p" className="lead">Based in Vadodara, Gurukrupa Furniture makes custom furniture and furnishings for homes, offices and industrial spaces. We handle individual pieces as well as bulk orders. Share your design, dimensions and quantity, and we’ll discuss the specifications and production for your project.</Reveal>
-            <Reveal as="ol" className="steps">
+            <Reveal as="ol" className="steps stagger">
               {STEPS.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}
             </Reveal>
           </div>
@@ -286,7 +331,7 @@ export default function App() {
           <div className="wrap">
             <Reveal as="h2">Design ideas we can make for you</Reveal>
             <Reveal as="p" className="lead">Looking for inspiration? These are the kinds of designs we can make to fit your space. Like one of them, or have a photo of your own? Share it with us and we will discuss making it for your home.</Reveal>
-            <Reveal className="gallery">
+            <Reveal className="gallery stagger">
               {/* Inspiration images, not photos of our completed projects. Keep labels descriptive, not "made by us". */}
               {[
                 ['TV unit with lit display shelves', tvCabinet, 'Wall-mounted TV unit design with fluted wood panelling, a marble-finish back panel, lit display shelves and a drawer console'],
@@ -302,7 +347,7 @@ export default function App() {
         <section id="faq" className="sec">
           <div className="wrap">
             <Reveal as="h2">Frequently asked questions</Reveal>
-            <Reveal className="faq">
+            <Reveal className="faq stagger">
               {FAQ.map(([q, a]) => (
                 <details key={q}><summary>{q}</summary><p>{a}</p></details>
               ))}
