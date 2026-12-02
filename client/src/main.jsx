@@ -5,8 +5,9 @@ import { PrivacyPolicy, NotFound } from './Pages.jsx'
 import { SERVICE_PAGES } from './services.js'
 import './styles.css'
 
-// Google Analytics 4: set VITE_GA_ID (e.g. G-XXXXXXXXXX) in Vercel to enable.
-const gaId = import.meta.env.VITE_GA_ID
+// Google Analytics 4. The ID is public (it ends up in the page anyway); VITE_GA_ID overrides it.
+// Only built sites report, so local development does not count as visits.
+const gaId = import.meta.env.VITE_GA_ID || (import.meta.env.PROD ? 'G-JBZ8LJ68ST' : '')
 if (gaId) {
   window.dataLayer = window.dataLayer || []
   window.gtag = function gtag() { window.dataLayer.push(arguments) }

@@ -50,7 +50,7 @@ export function PrivacyPolicy() {
       <p>To protect the form from spam, our server briefly uses your IP address to limit how many enquiries can be sent in a short time. It is not saved with your enquiry.</p>
 
       <h2>Analytics and cookies</h2>
-      <p>This website does not use advertising cookies. We may use Google Analytics to understand how visitors use the website, such as which pages are viewed and whether an enquiry was sent. Google Analytics uses cookies and processes data as described in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a>. You can block these cookies in your browser settings.</p>
+      <p>This website does not use advertising cookies. We use Google Analytics to understand how visitors use the website, such as which pages are viewed and whether an enquiry was sent. Google Analytics uses cookies and processes data as described in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a>. You can block these cookies in your browser settings.</p>
 
       <h2>How long we keep it</h2>
       <p>We keep enquiries for as long as we need them to deal with your request and any order that follows, and for any period required by law. You can ask us to delete your enquiry at any time.</p>
