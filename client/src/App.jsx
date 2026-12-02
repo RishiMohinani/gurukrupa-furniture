@@ -65,7 +65,6 @@ const REASONS = [
 function WhyUs() {
   const wrap = useRef(null) // Reveal keeps its own ref, so find the track through the wrapper
   const [hold, setHold] = useState(false) // hovered or focused
-  const [stopped, setStopped] = useState(false) // pause button
   // One step moves a full "page" (3 cards on desktop, 1 on mobile), wrapping at either end; scroll-snap lines the cards up.
   const go = (dir) => {
     const t = wrap.current.querySelector('.rev-track')
@@ -74,27 +73,26 @@ function WhyUs() {
     t.scrollTo({ left: dir > 0 && atEnd ? 0 : dir < 0 && atStart ? t.scrollWidth : t.scrollLeft + dir * t.clientWidth, behavior: 'smooth' })
   }
   useEffect(() => {
-    if (hold || stopped || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (hold || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const id = setInterval(() => go(1), 5000)
     return () => clearInterval(id)
-  }, [hold, stopped])
+  }, [hold])
   return (
     <section id="why-us" className="sec" aria-labelledby="why-us-h">
       <div className="wrap" ref={wrap} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
         <Reveal as="h2" id="why-us-h">Why customers in {B.city} choose {B.name}</Reveal>
         <Reveal as="p" className="lead">Looking for furniture or home furnishing in {B.city}? Here is what you get when you work with a family-run furniture maker that has served the city for over 30 years.</Reveal>
-        <Reveal className="rev-track stagger" tabIndex="0" role="region" aria-label={`Why choose ${B.name}`}>
-          {REASONS.map(([title, text]) => (
-            <article key={title} className="rev">
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-        </Reveal>
-        <div className="rev-nav">
-          <button type="button" className="btn ghost dark" onClick={() => go(-1)} aria-label="Previous">←</button>
-          <button type="button" className="btn ghost dark" onClick={() => go(1)} aria-label="Next">→</button>
-          <button type="button" className="btn ghost dark" onClick={() => setStopped(!stopped)} aria-pressed={stopped}>{stopped ? 'Play' : 'Pause'}</button>
+        <div className="rev-box">
+          <Reveal className="rev-track stagger" tabIndex="0" role="region" aria-label={`Why choose ${B.name}`}>
+            {REASONS.map(([title, text]) => (
+              <article key={title} className="rev">
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </Reveal>
+          <button type="button" className="btn rev-btn prev" onClick={() => go(-1)} aria-label="Previous">←</button>
+          <button type="button" className="btn rev-btn next" onClick={() => go(1)} aria-label="Next">→</button>
         </div>
       </div>
     </section>

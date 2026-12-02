@@ -78,7 +78,11 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:#ff9f8f}
 .rev-track::-webkit-scrollbar{display:none}
 .rev{scroll-snap-align:start;margin:0;padding:1.6rem;background:var(--sand);border-top:4px solid var(--oak);display:flex;flex-direction:column;gap:1rem}
 .rev p{color:var(--char2)}
-.rev-nav{display:flex;gap:.75rem;margin-top:1.25rem}
+/* Arrows sit centred on the left and right edges of the cards; 2.5rem wide so half fits the 1.25rem page gutter on phones. */
+.rev-box{position:relative}
+.rev-btn{position:absolute;top:50%;width:2.5rem;height:2.5rem;padding:0;border-radius:50%;font-size:1.1rem;line-height:1;box-shadow:0 2px 8px rgba(36,32,29,.25)}
+.rev-btn.prev{left:0;transform:translate(-50%,-50%)}.rev-btn.next{right:0;transform:translate(50%,-50%)}
+.rev-btn.prev:active{transform:translate(-50%,-48%)}.rev-btn.next:active{transform:translate(50%,-48%)}
 @media(max-width:860px){.rev-track{grid-auto-columns:100%}}
 .faq{max-width:52rem;margin-top:2rem;border-top:1px solid #d9cfc3}
 .faq details{border-bottom:1px solid #d9cfc3}
