@@ -17,7 +17,7 @@ const mandirDesign = img('mandir-design')
 
 // Edit these. Leave phone/email empty until confirmed; buttons stay inactive until set.
 // Phone: digits with country code, e.g. "919876543210".
-export const B = { name: 'Gurukrupa Furniture', city: 'Vadodara', phone: '919724516312', email: 'mohinanirishi7@gmail.com', address: 'Shop No. 10, Kubereshwar Compound, near Vasvani Estate, Suvez Pumping Road, Gajarawadi, Vadodara, Gujarat 390004', hours: 'Monday to Saturday 9:00 AM to 6:00 PM (Sunday Closed)' }
+export const B = { name: 'Gurukrupa Furniture', city: 'Vadodara', phone: '919724516312', email: 'mohinanirishi7@gmail.com', address: 'Shop No. 10, Kubereshwar Compound, near Vasvani Estate, Suvez Pumping Road, Gajarawadi, Vadodara, Gujarat 390004', hours: 'Monday to Saturday 9:00 AM to 6:00 PM (Sunday Closed)', maps: 'https://maps.google.com/?cid=4680051881887462337' }
 const digits = B.phone.replace(/\D/g, '')
 const apiBaseUrl = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
 const TYPES = ['Retail furniture', 'Custom home furnishing', 'Bulk / mass production', 'Other']
@@ -311,7 +311,8 @@ export function Footer({ type, setType, base = '' }) {
           </div>
           <address>
             {B.email ? <a href={`mailto:${B.email}`}>{B.email}</a> : <span>[ADD EMAIL]</span>}<br />
-            {B.address}<br />{B.hours}
+            {B.address}<br />{B.hours}<br />
+            <a href={B.maps} target="_blank" rel="noopener noreferrer">Directions and Google reviews</a>
           </address>
         </Reveal>
         <form onSubmit={submit} noValidate aria-label="Request a quote">
