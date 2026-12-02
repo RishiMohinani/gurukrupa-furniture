@@ -26,3 +26,22 @@ const rootEl = document.getElementById('root')
 // The build pre-renders each page into #root; hydrate it. Fall back to a fresh render in dev.
 if (rootEl.hasChildNodes()) hydrateRoot(rootEl, ui)
 else createRoot(rootEl).render(ui)
+
+// Parallax (after Studio DADO): each photo drifts slowly inside its frame as it crosses the screen.
+// --py runs from -1 (frame entering at the bottom) to 1 (leaving at the top); styles.css turns it into movement.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let queued = false
+  const update = () => {
+    queued = false
+    const h = innerHeight
+    for (const el of document.querySelectorAll('.photo')) {
+      const r = el.getBoundingClientRect()
+      if (r.bottom < 0 || r.top > h) continue
+      el.style.setProperty('--py', Math.min(1, Math.max(-1, ((h - r.top) / (h + r.height)) * 2 - 1)).toFixed(3))
+    }
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update) } }
+  addEventListener('scroll', queue, { passive: true })
+  addEventListener('resize', queue)
+  queue()
+}

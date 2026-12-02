@@ -111,3 +111,8 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:#ff9f8f}
 .reveal.stagger.in>*{animation:up .7s var(--ease) backwards}
 .stagger>:nth-child(2){animation-delay:.1s}.stagger>:nth-child(3){animation-delay:.2s}.stagger>:nth-child(4){animation-delay:.3s}.stagger>:nth-child(5){animation-delay:.4s}.stagger>:nth-child(6){animation-delay:.5s}
 @keyframes up{from{opacity:0;transform:translateY(28px)}}
+/* Parallax: photo is 15% larger than its frame and shifts up to 6% as it scrolls (set by main.jsx).
+   Hero photos also zoom in slightly as they leave the screen. Subtle on purpose. */
+.photo img{transform:translateY(calc(var(--py,0)*6%)) scale(1.15);will-change:transform}
+.photo.tall img{transform:translateY(calc(var(--py,0)*6%)) scale(calc(1.15 + max(var(--py,0),0)*.06))}
+@media(prefers-reduced-motion:reduce){.photo img,.photo.tall img{transform:none}}
