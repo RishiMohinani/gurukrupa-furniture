@@ -12,7 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
 const ssrDir = path.join(root, 'dist-ssr')
 
-const { renderHome, renderService, FAQ, SERVICE_PAGES } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href)
+const { renderHome, renderService, renderPrivacy, renderNotFound, FAQ, SERVICE_PAGES } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href)
 let template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 if (!template.includes('<div id="root"></div>')) throw new Error('prerender: #root placeholder not found in dist/index.html')
 
@@ -77,8 +77,29 @@ for (const page of SERVICE_PAGES) {
   fs.writeFileSync(path.join(dist, `${page.slug}.html`), html)
 }
 
+const privacyUrl = `${SITE}/privacy-policy`
+fs.writeFileSync(path.join(dist, 'privacy-policy.html'), finish(
+  setMeta(template, { title: 'Privacy Policy | Gurukrupa Furniture', description: 'How Gurukrupa Furniture in Vadodara collects, uses and protects the details you send through our enquiry form.', url: privacyUrl }),
+  renderPrivacy(),
+  ld({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Privacy policy', item: privacyUrl },
+    ],
+  }),
+))
+
+// Vercel serves 404.html (with a 404 status) for any unknown URL. noindex, and no canonical pointing at the home page.
+let notFound = setMeta(template, { title: 'Page not found | Gurukrupa Furniture', description: 'This page could not be found.', url: `${SITE}/` })
+  .replace(/<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex" />')
+  .replace(/\s*<link rel="canonical"[^>]*>/, '')
+if (!notFound.includes('content="noindex"')) throw new Error('prerender: 404 noindex not set')
+fs.writeFileSync(path.join(dist, '404.html'), notFound.replace('<div id="root"></div>', `<div id="root" data-page="404">${renderNotFound()}</div>`))
+
 const today = new Date().toISOString().slice(0, 10)
-const urls = [`${SITE}/`, ...SERVICE_PAGES.map((p) => `${SITE}/${p.slug}`)]
+const urls = [`${SITE}/`, ...SERVICE_PAGES.map((p) => `${SITE}/${p.slug}`), privacyUrl]
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
@@ -86,4 +107,4 @@ ${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).joi
 `)
 
 fs.rmSync(ssrDir, { recursive: true, force: true })
-console.log(`prerender: home + ${SERVICE_PAGES.length} service pages + sitemap.xml`)
+console.log(`prerender: home + ${SERVICE_PAGES.length} service pages + privacy policy + 404 + sitemap.xml`)

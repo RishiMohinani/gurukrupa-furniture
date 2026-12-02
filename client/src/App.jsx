@@ -331,6 +331,7 @@ export function Footer({ type, setType, base = '' }) {
           <Field {...fieldProps('referenceLink')} label="Reference photo link (optional)" err={errs.referenceLink} type="url" />
           <input className="hp" tabIndex="-1" autoComplete="off" aria-hidden="true" value={f.hpField} onChange={set('hpField')} name="hpField" />
           <button className="btn light" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send enquiry'}</button>
+          <p className="form-note">We use your details only to reply to your enquiry. See our <a href="/privacy-policy">privacy policy</a>.</p>
           <div role="status" aria-live="polite">
             {status === 'success' && <p className="ok">Thank you. We have your enquiry and will contact you soon.</p>}
             {status === 'error' && <p className="err">We could not send this. Please call or email us instead.</p>}
@@ -341,7 +342,7 @@ export function Footer({ type, setType, base = '' }) {
         <h2>Our services in {B.city}</h2>
         <ul>{SERVICE_PAGES.map((s) => <li key={s.slug}><a href={`/${s.slug}`}>{s.name}</a></li>)}</ul>
       </nav>
-      <p className="wrap legal">© {new Date().getFullYear()} {B.name}. {NAV.map(([id, l]) => <a key={id} href={id === 'contact' ? '#contact' : `${base}#${id}`}>{l}</a>)}</p>
+      <p className="wrap legal">© {new Date().getFullYear()} {B.name}. {NAV.map(([id, l]) => <a key={id} href={id === 'contact' ? '#contact' : `${base}#${id}`}>{l}</a>)}<a href="/privacy-policy">Privacy policy</a></p>
     </footer>
   )
 }
@@ -393,7 +394,7 @@ export default function App() {
           <div className="wrap">
             <Reveal as="h2">Furniture we make</Reveal>
             <Reveal as="p" className="lead">From home and office furniture to complete interior furnishing, we create pieces in a range of sizes and designs. Explore our furniture categories, or talk to us about interior design, industrial furnishing and bulk orders. Share your requirements and we’ll discuss a design and solution for your space.</Reveal>
-            <Reveal className="cats stagger">{CATEGORIES.map(([c, slug]) => <a key={c} className="cat-link" href={`/${slug}`}><Photo label={c} /></a>)}</Reveal>
+            <Reveal className="cats stagger">{CATEGORIES.map(([c, slug]) => <a key={c} className="cat-link" href={`/${slug}`}><Photo label={c} alt={`${c} design made to order in ${B.city}`} /></a>)}</Reveal>
           </div>
         </section>
 

@@ -138,3 +138,9 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:#ff9f8f}
  .videos{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:70%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
  .videos figure{scroll-snap-align:start}
 }
+/* Text pages (privacy policy, 404): clear the fixed header, readable line length. */
+.page-top{padding-top:8rem}
+.text-page{max-width:46rem}.text-page h1{font-size:clamp(2rem,4.5vw,3rem);max-width:none;margin-bottom:1.5rem}
+.text-page h2{font-size:1.5rem;margin:2.2rem 0 .7rem}.text-page p+p{margin-top:.8rem}.text-page .ticks{margin:.8rem 0}
+.text-page a{color:var(--walnut)}
+.form-note{font-size:.9rem;opacity:.85;margin-top:.8rem}.form-note a{color:inherit}

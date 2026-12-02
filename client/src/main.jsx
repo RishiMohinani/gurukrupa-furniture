@@ -1,6 +1,7 @@
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App.jsx'
 import ServicePage from './ServicePage.jsx'
+import { PrivacyPolicy, NotFound } from './Pages.jsx'
 import { SERVICE_PAGES } from './services.js'
 import './styles.css'
 
@@ -17,12 +18,15 @@ if (gaId) {
   document.head.appendChild(s)
 }
 
-// Each service page lives at /<slug>; everything else is the home page.
+// Each service page lives at /<slug>; /privacy-policy is the policy; the build marks its 404 page
+// with data-page="404" (Vercel serves it at any unknown URL); everything else is the home page.
+const rootEl = document.getElementById('root')
 const slug = location.pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '')
 const page = SERVICE_PAGES.find((s) => s.slug === slug)
-const ui = page ? <ServicePage page={page} /> : <App />
+const ui = rootEl.dataset.page === '404' ? <NotFound />
+  : slug === 'privacy-policy' ? <PrivacyPolicy />
+  : page ? <ServicePage page={page} /> : <App />
 
-const rootEl = document.getElementById('root')
 // The build pre-renders each page into #root; hydrate it. Fall back to a fresh render in dev.
 if (rootEl.hasChildNodes()) hydrateRoot(rootEl, ui)
 else createRoot(rootEl).render(ui)
