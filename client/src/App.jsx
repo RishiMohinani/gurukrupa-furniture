@@ -99,6 +99,101 @@ function WhyUs() {
   )
 }
 
+// Videos of our own work, in public/gallery/<slug>.mp4 with a <slug>.webp preview frame (540x960).
+const VIDEOS = [['kitchens-video', 'Kitchens'], ['wardrobes-video', 'Wardrobes'], ['dining-tables-video', 'Folding dining tables']]
+// Inspiration images, not photos of our completed projects. Keep captions descriptive, not "made by us".
+// [image, caption, alt, width, height]; gallery files live in public/gallery as <slug>.webp plus a <slug>-480.webp copy.
+const g = (slug, w) => ({ src: `/gallery/${slug}.webp`, srcSet: `/gallery/${slug}-480.webp 480w, /gallery/${slug}.webp ${w}w` })
+const IDEAS = [
+  [tvCabinet, 'TV unit with lit display shelves', 'Wall-mounted TV unit design with fluted wood panelling, a marble-finish back panel, lit display shelves and a drawer console', 735, 541],
+  [g('mandir-ganesh-white', 736), 'White mandir with Ganesh panel', 'White pooja unit with a backlit Ganesh and Om jali panel, lit side shelves and drawers below', 736, 981],
+  [g('wardrobe-arched-mirror', 600), 'Wardrobe with arched dressing mirror', 'Glossy grey wardrobe with a backlit arched mirror, dressing table and fluted wood panel', 600, 720],
+  [g('living-blue-sofa', 736), 'Navy L-shaped sofa with feature wall', 'Living room with a navy blue L-shaped sofa, wooden coffee table and geometric cream feature wall', 736, 981],
+  [g('bedroom-false-ceiling', 736), 'Bedroom with cove-lit false ceiling', 'Bedroom design with a cove-lit false ceiling, stone-look headboard wall, grey wardrobe and dressing unit', 736, 981],
+  [g('folding-dining-tv-wall', 736), 'Folding dining table beside TV unit', 'Wall-mounted folding dining table with a marble top in a wooden frame, next to a TV unit with lit glass shelves', 736, 1148],
+  [kitchenDesign, 'L-shaped kitchen', 'L-shaped kitchen design with glossy cabinets, glass-front overhead units and a built-in microwave unit', 1024, 1024],
+  [g('mandir-carved-doors', 736), 'Mandir with carved jali doors', 'Wooden mandir with carved jali doors, a backlit tree and Om panel and idol shelves', 736, 1030],
+  [g('wardrobe-sliding-mirror', 736), 'Sliding wardrobe with dressing unit', 'Sliding-door wardrobe in grey and cream with a lit mirror and dressing drawers', 736, 736],
+  [g('living-grey-sofa', 736), 'Grey L-shaped sofa with wall panelling', 'Living room with a grey L-shaped sofa, round wooden coffee table and moulded wall panels', 736, 981],
+  [bedroomDesign, 'Bedroom with upholstered headboard', 'Bedroom design with an upholstered headboard, fluted wall panel, backlit wall art, side tables and a full-length mirror', 1200, 960],
+  [g('dining-six-seater', 736), 'Six-seater dining table', 'Dining area with a white-top wooden dining table, six upholstered chairs and a wall clock', 736, 981],
+  [mandirDesign, 'Pooja room with backlit Om panel', 'Pooja room design with wood-finish side panels, a backlit Om jali panel and a cabinet with drawers below', 1047, 1200],
+  [g('bedroom-lit-bed', 735), 'Bed with lit base and panelled headboard', 'Bedroom with a bed lit underneath, a grey panelled headboard and lit wall shelves', 735, 877],
+  [g('wardrobe-grey-dresser', 736), 'Two-tone wardrobe with dressing table', 'Grey and white wardrobe with loft storage, a lit mirror, open shelves and a dressing table with stool', 736, 916],
+  [sofaSet, 'L-shaped sofa set', 'Living room design with a grey L-shaped sofa, round wooden coffee table and panelled wall', 736, 981],
+  [g('folding-dining-marble', 736), 'Wall-mounted folding dining table', 'Foldable wall-mounted dining table with a marble-finish top and lit display niches above', 736, 977],
+  [g('bedroom-marble-wall', 736), 'Bedroom with marble feature wall', 'Bedroom with a curved grey bed with a lit base, a marble-look feature wall and a bedside table', 736, 830],
+  [g('mandir-jali-wooden', 735), 'Wooden pooja room with jali panel', 'Wooden pooja room with a backlit floral jali panel, carved arch and steps with drawers', 735, 979],
+  [g('living-tv-unit-sofa', 736), 'Living room with TV unit and sofa', 'Living room with a wall-mounted TV unit, beige L-shaped sofa, coffee table and cove-lit ceiling', 736, 736],
+  [g('wardrobe-white-dresser', 736), 'White wardrobe with oval mirror', 'White wardrobe with loft cabinets, an oval lit mirror, open shelves and a dressing table', 736, 1104],
+  [g('bedroom-upholstered-bed', 736), 'Upholstered bed with wardrobe', 'Bedroom with a grey upholstered bed, textured wall panel and a wardrobe with glass shutters', 736, 981],
+  [g('mandir-glass-om', 735), 'Mandir with Om panel and drawers', 'Wooden mandir with a carved Om panel, lit glass shelves for idols and storage drawers below', 735, 919],
+  [g('living-dining-open', 736), 'Open living and dining room', 'Open-plan living and dining room with a cream L-shaped sofa, chandelier, TV unit and dining table', 736, 946],
+  [g('bedroom-storage-bed', 736), 'Storage bed with wooden base', 'Bedroom with a wooden storage bed, teal headboard, bedside table and pendant lights', 736, 1104],
+  [g('bedroom-full-wardrobe', 735), 'Bedroom with full-height wardrobe', 'Bedroom with a grey upholstered bed and a full-height white wardrobe with lit open shelves', 735, 714],
+  [g('mandir-om-cream', 736), 'Mandir with backlit Om', 'Cream mandir unit with a backlit Om, framed deity pictures on lit shelves and drawers below', 736, 883],
+]
+const FIRST_IDEAS = 12
+
+function Gallery() {
+  const [all, setAll] = useState(false)
+  const [open, setOpen] = useState(-1) // index of the enlarged photo, -1 = closed
+  const dlg = useRef(null)
+  useEffect(() => {
+    const d = dlg.current
+    if (open >= 0 && !d.open) d.showModal()
+    if (open < 0 && d.open) d.close()
+  }, [open])
+  const step = (n) => setOpen((i) => (i + n + IDEAS.length) % IDEAS.length)
+  const shown = open >= 0 ? IDEAS[open] : null
+  return (
+    <section id="gallery" className="sec sand">
+      <div className="wrap">
+        <Reveal as="h2">Design ideas we can make for you</Reveal>
+        <Reveal as="p" className="lead">Watch some of the kitchens, wardrobes and dining tables we have made in {B.city}, then browse design ideas we can make to fit your space. Like one of them, or have a photo of your own? Share it with us and we will discuss making it for your home.</Reveal>
+
+        <Reveal as="h3" className="g-sub">Our work on video</Reveal>
+        <Reveal className="videos stagger">
+          {VIDEOS.map(([slug, title]) => (
+            <figure key={slug}>
+              <video controls playsInline preload="none" poster={`/gallery/${slug}.webp`} width="540" height="960" aria-label={`${title} made by ${B.name}`}>
+                <source src={`/gallery/${slug}.mp4`} type="video/mp4" />
+              </video>
+              <figcaption>{title}</figcaption>
+            </figure>
+          ))}
+        </Reveal>
+
+        <Reveal as="h3" className="g-sub">Design ideas</Reveal>
+        <Reveal className="ideas stagger">
+          {IDEAS.map(([image, caption, alt, w, h], i) => (
+            <button key={caption} type="button" className="photo idea" style={{ aspectRatio: `${w} / ${h}` }} hidden={!all && i >= FIRST_IDEAS} onClick={() => setOpen(i)} aria-label={`Enlarge: ${caption}`}>
+              <img src={image.src} srcSet={image.srcSet} sizes="(max-width: 860px) 50vw, 25vw" alt={alt} width={w} height={h} loading="lazy" decoding="async" />
+              <span className="photo-label">{caption}</span>
+            </button>
+          ))}
+        </Reveal>
+        {!all && <p className="g-more"><button type="button" className="btn ghost dark" onClick={() => setAll(true)}>Show all {IDEAS.length} design ideas</button></p>}
+      </div>
+
+      {/* Enlarged photo. Native <dialog> gives Esc-to-close and keeps keyboard focus inside. */}
+      <dialog ref={dlg} className="lightbox" aria-label="Design idea" onClose={() => setOpen(-1)}
+        onClick={(e) => e.target === dlg.current && setOpen(-1)}
+        onKeyDown={(e) => (e.key === 'ArrowRight' ? step(1) : e.key === 'ArrowLeft' && step(-1))}>
+        {shown && (
+          <>
+            <img src={shown[0].src} alt={shown[2]} width={shown[3]} height={shown[4]} />
+            <p>{shown[1]} <span>({open + 1} of {IDEAS.length})</span></p>
+            <button type="button" className="btn rev-btn prev" onClick={() => step(-1)} aria-label="Previous photo">←</button>
+            <button type="button" className="btn rev-btn next" onClick={() => step(1)} aria-label="Next photo">→</button>
+            <button type="button" className="btn lb-close" onClick={() => setOpen(-1)} aria-label="Close">×</button>
+          </>
+        )}
+      </dialog>
+    </section>
+  )
+}
+
 export function Reveal({ as: Tag = 'div', className = '', children, ...rest }) {
   const ref = useRef(null)
   const [on, setOn] = useState(false)
@@ -338,22 +433,7 @@ export default function App() {
           </Reveal>
         </section>
 
-        <section id="gallery" className="sec sand">
-          <div className="wrap">
-            <Reveal as="h2">Design ideas we can make for you</Reveal>
-            <Reveal as="p" className="lead">Looking for inspiration? These are the kinds of designs we can make to fit your space. Like one of them, or have a photo of your own? Share it with us and we will discuss making it for your home.</Reveal>
-            <Reveal className="gallery stagger">
-              {/* Inspiration images, not photos of our completed projects. Keep labels descriptive, not "made by us". */}
-              {[
-                ['TV unit with lit display shelves', tvCabinet, 'Wall-mounted TV unit design with fluted wood panelling, a marble-finish back panel, lit display shelves and a drawer console'],
-                ['L-shaped sofa set', sofaSet, 'Living room design with a grey L-shaped sofa, round wooden coffee table and panelled wall'],
-                ['Bedroom with upholstered headboard', bedroomDesign, 'Bedroom design with an upholstered headboard, fluted wall panel, backlit wall art, side tables and a full-length mirror'],
-                ['L-shaped kitchen', kitchenDesign, 'L-shaped kitchen design with glossy cabinets, glass-front overhead units and a built-in microwave unit'],
-                ['Pooja room with backlit Om panel', mandirDesign, 'Pooja room design with wood-finish side panels, a backlit Om jali panel and a cabinet with drawers below'],
-              ].map(([label, image, alt]) => <Photo key={label} label={label} image={image} alt={alt} />)}
-            </Reveal>
-          </div>
-        </section>
+        <Gallery />
 
         <section id="faq" className="sec">
           <div className="wrap">

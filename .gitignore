@@ -6,3 +6,6 @@ dist
 dist-ssr
 # never commit account recovery codes or similar secrets
 *recovery-codes*
+
+# Original full-size gallery uploads (597 MB); web-ready copies are in client/public/gallery
+client/Assets/Videos and more pictures/
