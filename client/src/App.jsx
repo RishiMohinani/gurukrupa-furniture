@@ -45,11 +45,24 @@ export const FAQ = [
   ['How do I get a quote?', 'Call or WhatsApp us on +91 97245 16312, or send an enquiry through the form on this page. We are open Monday to Saturday, 9:00 AM to 6:00 PM.'],
 ]
 
-// [name, area of Vadodara, review]. Paste real reviews only (e.g. from Google or WhatsApp, with the customer's OK).
-// Made-up reviews are illegal in India (CCPA fake-review rules) and Google penalises them.
-const REVIEWS = Array.from({ length: 12 }, () => ['[CUSTOMER NAME]', '[AREA]', '[PASTE A REAL CUSTOMER REVIEW]'])
+// [title, text]. Facts about the business only, taken from the rest of this page; keep them true.
+// Not customer reviews: made-up reviews are illegal in India (CCPA rules) and Google penalises them.
+const REASONS = [
+  ['30+ years in Vadodara', 'Our story began in the 1990s. Generations of local customers know us as “Ram Bhai Tipoi Wala”.'],
+  ['Made in our own factory', 'We manufacture furniture ourselves in Vadodara, so we control the work from start to finish.'],
+  ['We visit your site first', 'Every project starts with a visit to your home or office so we can see the space and understand what you need.'],
+  ['Made to your size', 'Furniture built to your dimensions, finishes and preferences, so it fits your room properly.'],
+  ['Materials and workers included', 'We provide the materials and the workers and take your order from scratch to a ready product.'],
+  ['Complete home furnishing', 'From a single piece to a complete home, we furnish living rooms, bedrooms, kitchens and pooja rooms.'],
+  ['Wardrobes, kitchens and mandirs', 'Wardrobes, kitchens, TV units, sofas, beds, dining tables and mandir designs, all made to order.'],
+  ['Office furniture too', 'We make furniture for offices and industrial spaces as well as homes in Vadodara.'],
+  ['Bulk orders welcome', 'Bulk and mass production for retailers, interior designers, contractors and hospitality businesses.'],
+  ['Bring a photo, we make it', 'Seen a design you like? Share a photo or link and we will discuss making it for your space.'],
+  ['Delivery across Gujarat', 'We deliver across Vadodara and all over Gujarat, or you can pick up your order from our factory.'],
+  ['Affordable prices', 'Good-quality home furnishing at affordable prices. Call or WhatsApp us for a quote.'],
+]
 
-function Reviews() {
+function WhyUs() {
   const wrap = useRef(null) // Reveal keeps its own ref, so find the track through the wrapper
   const [hold, setHold] = useState(false) // hovered or focused
   const [stopped, setStopped] = useState(false) // pause button
@@ -66,21 +79,21 @@ function Reviews() {
     return () => clearInterval(id)
   }, [hold, stopped])
   return (
-    <section id="reviews" className="sec" aria-labelledby="reviews-h">
+    <section id="why-us" className="sec" aria-labelledby="why-us-h">
       <div className="wrap" ref={wrap} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
-        <Reveal as="h2" id="reviews-h">What our customers in {B.city} say</Reveal>
-        <Reveal as="p" className="lead">Reviews from families and businesses across {B.city} who chose {B.name} for custom furniture, home furnishing, wardrobes, kitchens and mandir work.</Reveal>
-        <Reveal className="rev-track stagger" tabIndex="0" role="region" aria-label="Customer reviews">
-          {REVIEWS.map(([name, area, text], i) => (
-            <figure key={i} className="rev">
-              <blockquote><p>{text}</p></blockquote>
-              <figcaption><strong>{name}</strong>, {area}, {B.city}</figcaption>
-            </figure>
+        <Reveal as="h2" id="why-us-h">Why customers in {B.city} choose {B.name}</Reveal>
+        <Reveal as="p" className="lead">Looking for furniture or home furnishing in {B.city}? Here is what you get when you work with a family-run furniture maker that has served the city for over 30 years.</Reveal>
+        <Reveal className="rev-track stagger" tabIndex="0" role="region" aria-label={`Why choose ${B.name}`}>
+          {REASONS.map(([title, text]) => (
+            <article key={title} className="rev">
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
           ))}
         </Reveal>
         <div className="rev-nav">
-          <button type="button" className="btn ghost dark" onClick={() => go(-1)} aria-label="Previous reviews">←</button>
-          <button type="button" className="btn ghost dark" onClick={() => go(1)} aria-label="Next reviews">→</button>
+          <button type="button" className="btn ghost dark" onClick={() => go(-1)} aria-label="Previous">←</button>
+          <button type="button" className="btn ghost dark" onClick={() => go(1)} aria-label="Next">→</button>
           <button type="button" className="btn ghost dark" onClick={() => setStopped(!stopped)} aria-pressed={stopped}>{stopped ? 'Play' : 'Pause'}</button>
         </div>
       </div>
@@ -291,7 +304,7 @@ export default function App() {
           </div>
         </section>
 
-        <Reviews />
+        <WhyUs />
 
         <section id="custom" className="sec">
           <Reveal className="wrap two">
